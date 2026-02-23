@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update User</title>
+</head>
+<body>
+<h1>Редактирование пользователя</h1>
+<form th:method="post" th:action="@{'/admin/users/' + ${user.id} + '/edit'}" th:object="${user}">
+    <p>ID: <span th:text="${user.id}"></span></p>
+    <label for="username"> Новое имя: </label>
+    <input type="text" th:field="*{username}" id="username"/>
+    <label for="email"> Новый email: </label>
+    <input type="text" th:field="*{email}" id="email"/>
+    <label>for="text"> Новая роль: </label>
+    <div th:each="role : ${allRoles}">
+        <input type="checkbox" name="roleIds" th:value="${role.id}"
+        th:checked="${user.roles != null and user.roles.contains(role)}">
+        <label th:text="${role.name}"></label>
+    </div>
+    <br/>
+    <input type="submit" value="Update!"/>
+    <a href="/admin/users">Отменить</a>
+</form>
+</body>
+</html>

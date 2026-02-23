@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание пользователя</title>
+</head>
+<body>
+<h1>Создание нового пользователя</h1>
+
+<form th:action="@{/admin/users}" method="post">
+    <div>
+        <label>Имя пользователя:</label>
+        <input type="text" name="username" required>
+    </div>
+
+    <div>
+        <label>Пароль:</label>
+        <input type="password" name="password" required>
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input type="email" name="email" required>
+    </div>
+
+    <div>
+        <label>Роли:</label>
+        <div>
+            <input type="checkbox" name="roleIds" value="1"> ROLE_USER
+        </div>
+        <div>
+            <input type="checkbox" name="roleIds" value="2"> ROLE_ADMIN
+        </div>
+    </div>
+
+    <button type="submit">Создать</button>
+    <a href="/admin/users">Отмена</a>
+</form>
+</body>
+</html>
