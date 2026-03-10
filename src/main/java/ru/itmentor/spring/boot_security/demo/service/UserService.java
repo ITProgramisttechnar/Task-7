@@ -37,10 +37,6 @@ public class UserService {
         return dao.findById(id);
     }
 
-    public User findByUserName(String username){
-        return dao.findByUsername(username);
-    }
-
     public void save(User user){
         dao.save(user);
     }

@@ -20,11 +20,6 @@ public class DAO {
         return entityManager.find(User.class, id);
     }
 
-    public User findByUsername(String username){
-        return entityManager.createQuery("SELECT u FROM User u WHERE u.username = :username", User.class)
-                .setParameter("username", username).getSingleResult();
-    }
-
     public void save(User user){
         entityManager.persist(user);
     }
